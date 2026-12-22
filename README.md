@@ -8,7 +8,7 @@ Tamil Voice AI is a full-stack, multilingual speech-to-Tamil transcription, back
 
 - **Frontend**: React 19, TypeScript, Tailwind CSS v4 (Light & Dark themes), Lucide Icons, Noto Sans Tamil + Plus Jakarta Sans + JetBrains Mono, HTML5 Canvas Waveform Player, Browser IndexedDB offline cache.
 - **Primary Server (`server.ts`)**: Node.js 22 + Express + WebSocket (`/ws/live`) + SQLite (`node:sqlite`, 10 normalized tables) + FFmpeg/FFprobe vocal isolation & overlapping chunking + `@google/genai` server-side SDK (`gemini-3.5-transcribe`, `gemini-helium`, `gemini-3.5-transcribe-live`).
-- **Companion Python Worker (`/python-backend`)**: Optional FastAPI worker integrating Demucs (`htdemucs`), DeepFilterNet, Silero VAD, and Faster-Whisper Large V3 for dedicated CPU/GPU stem separation.
+- **Companion Python Worker (`/docker/python-worker`)**: Optional FastAPI worker integrating Demucs (`htdemucs`), DeepFilterNet, Silero VAD, and Faster-Whisper Large V3 for dedicated CPU/GPU stem separation.
 - **Exports**: UTF-8 TXT, SRT, VTT, JSON, Verification Report JSON, DOCX (`docx` with Noto Sans Tamil), and PDF (`pdfkit` with embedded `NotoSansTamil-Regular.ttf` & `NotoSansTamil-Bold.ttf`).
 
 ## Documented REST & WebSocket Endpoints
@@ -49,7 +49,7 @@ npm run dev
 4. Run `npm install` followed by `npm run dev`.
 5. *(Optional Python Demucs / Whisper Worker)*:
    ```powershell
-   cd python-backend
+   cd docker/python-worker
    python -m venv .venv
    .\.venv\Scripts\activate
    pip install -r requirements.txt

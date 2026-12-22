@@ -29,7 +29,7 @@ export function HelpPage({ capabilities, uiLanguage }: HelpPageProps) {
     {
       label: 'Companion Python FastAPI Worker (Demucs / DeepFilterNet / Whisper Large V3)',
       ready: Boolean(capabilities?.python_worker_reachable),
-      detail: 'Included in /python-backend for dedicated GPU/CPU neural stem separation when deployed alongside Docker Compose.',
+      detail: 'Included in /docker/python-worker for dedicated GPU/CPU neural stem separation when deployed alongside Docker Compose.',
     },
   ];
 
@@ -127,7 +127,7 @@ npm install
 npm run dev
 
 # 2. Optional: Run the Companion Python FastAPI Worker (Demucs + DeepFilterNet + Silero VAD + Faster-Whisper)
-cd python-backend
+cd docker/python-worker
 python -m venv .venv
 source .venv/bin/activate   # On Windows: .venv\\Scripts\\activate
 pip install -r requirements.txt

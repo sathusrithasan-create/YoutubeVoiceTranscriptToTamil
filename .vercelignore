@@ -3,7 +3,8 @@
 .env.local
 data
 drizzle
-python-backend
+docker
+server.ts
 Dockerfile
 docker-compose.yml
 *.sqlite

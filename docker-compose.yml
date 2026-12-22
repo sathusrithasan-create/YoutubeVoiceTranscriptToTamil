@@ -19,7 +19,7 @@ services:
 
   python-worker:
     build:
-      context: ./python-backend
+      context: ./docker/python-worker
       dockerfile: Dockerfile
     ports:
       - "8000:8000"
