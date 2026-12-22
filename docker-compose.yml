@@ -1,0 +1,31 @@
+services:
+  web:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    ports:
+      - "3000:3000"
+    environment:
+      - PORT=3000
+      - GEMINI_API_KEY=${GEMINI_API_KEY}
+      - APP_URL=http://localhost:3000
+      - SQLITE_DB_PATH=/app/data/tamil_voice_ai.sqlite
+      - UPLOAD_DIR=/app/data/uploads
+      - PYTHON_WORKER_URL=http://python-worker:8000
+    volumes:
+      - tamil_voice_data:/app/data
+    depends_on:
+      - python-worker
+
+  python-worker:
+    build:
+      context: ./python-backend
+      dockerfile: Dockerfile
+    ports:
+      - "8000:8000"
+    environment:
+      - APP_URL=http://localhost:3000
+      - WHISPER_MODEL=large-v3
+
+volumes:
+  tamil_voice_data:

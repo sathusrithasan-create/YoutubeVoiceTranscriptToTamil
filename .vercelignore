@@ -1,0 +1,11 @@
+.aistudio
+.env
+.env.local
+data
+drizzle
+python-backend
+Dockerfile
+docker-compose.yml
+*.sqlite
+*.sqlite-wal
+*.sqlite-shm

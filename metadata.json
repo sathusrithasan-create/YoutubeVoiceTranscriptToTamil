@@ -1,0 +1,6 @@
+{
+  "name": "Tamil Voice AI",
+  "description": "Universal YouTube, video, audio, and live speech to complete, verified Tamil text converter with background music reduction and multi-pass AI verification.",
+  "requestFramePermissions": ["microphone"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
